@@ -160,8 +160,7 @@ async function main() {
 
   const ticks = [0, 0.01, 0.1, 0.5, SHARED_MM].map((mm) => h("span", { class: "dv-tick", style: `left:${(rampAt(mm) * 100).toFixed(1)}%`,
     text: mm === SHARED_MM ? `${fmt(mm, 1)} mm` : `${mm}` }));
-  grid.append(h("div", { class: "dv-scale" }, h("span", { class: "ramp", "aria-hidden": "true" }), h("span", { class: "dv-ticks" }, ...ticks),
-    h("span", { class: "dv-scale-note", text: "Deformation, the same non-linear scale for every row" })));
+  grid.append(h("div", { class: "dv-scale" }, h("span", { class: "ramp", "aria-hidden": "true" }), h("span", { class: "dv-ticks" }, ...ticks)));
 
   views.forEach((v, r) => {
     v.maps.forEach((m) => paint(m.ctx, m.img, m.c, last));
