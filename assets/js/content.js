@@ -40,7 +40,7 @@ function el(tag, attrs = {}, ...children) {
 
 function mediaSlot(item) {
   const slot = el("div", { class: "slot" });
-  const attrs = { src: item.video, poster: item.poster, muted: "", loop: "", playsinline: "", autoplay: "", controls: "", preload: "metadata", "aria-label": `Video: ${item.task}` };
+  const attrs = { src: item.video, poster: item.poster, muted: "", loop: "", playsinline: "", controls: "", preload: "none", "aria-label": `Video: ${item.task}` };
   const video = el("video", attrs);
   video.muted = true;
   slot.append(video);
@@ -49,7 +49,15 @@ function mediaSlot(item) {
 
 function renderRealWorld(root) {
   if (!root) return;
-  for (const item of REAL_WORLD) root.append(el("article", { class: "real" }, mediaSlot(item), el("h3", { text: item.task })));
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) { if (e.intersectionRatio >= 0.35) e.target.play().catch(() => {}); else e.target.pause(); }
+  }, { threshold: [0, 0.35] });
+  for (const item of REAL_WORLD) {
+    const slot = mediaSlot(item);
+    root.append(el("article", { class: "real" }, slot, el("h3", { text: item.task })));
+    const v = slot.querySelector("video");
+    if (v) io.observe(v);
+  }
 }
 
 function renderHuman(root) {

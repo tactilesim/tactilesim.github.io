@@ -1,3 +1,4 @@
+const whenNear = (el, fn) => { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: "600px 0px" }); io.observe(el); };
 const fig = document.getElementById("calib-fig");
 import { RIG_COUNT, RIG_TOUCH, RIG_MAX_GAP, rigAtGap, rigUrl as renderUrl } from "./rig.js?v=1";
 const STEP_S = 0.085, APPROACH_S = 0.7, RETRACT_S = 0.5, HOLD_S = 0.6;
@@ -136,4 +137,4 @@ async function main() {
   }, { threshold: 0.2 }).observe(fig);
 }
 
-if (fig) main().catch((err) => console.error("calibration figure:", err));
+if (fig) whenNear(fig, () => main().catch((err) => console.error("calibration figure:", err)));

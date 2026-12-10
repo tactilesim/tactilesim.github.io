@@ -1,3 +1,4 @@
+const whenNear = (el, fn) => { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: "600px 0px" }); io.observe(el); };
 const root = document.querySelector("[data-acc]");
 const SVG = "http://www.w3.org/2000/svg";
 const SIMS = [
@@ -310,6 +311,6 @@ async function main() {
   render();
 }
 
-if (root) main().catch((err) => {
+if (root) whenNear(root, () => main().catch((err) => {
   root.querySelector(".acc-grid").textContent = `Could not load the accuracy data (${err.message}).`;
-});
+}));

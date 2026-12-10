@@ -71,9 +71,13 @@ function player(el, data) {
     slot.replaceChildren();
     slot.dataset.label = label;
     if (!src) return null;
-    const v = h("video", { src, poster, playsinline: true, muted: true, preload: "metadata", controls: main, autoplay: main, loop: main });
+    const v = h("video", { src, poster, playsinline: true, muted: true, preload: "none", controls: main, loop: main });
     v.muted = true;
     slot.append(v);
+    if (main) {
+      const io = new IntersectionObserver(([e]) => { if (!v.isConnected) return io.disconnect(); if (e.intersectionRatio >= 0.35) v.play().catch(() => {}); else v.pause(); }, { threshold: [0, 0.35] });
+      io.observe(v);
+    }
     return v;
   }
 

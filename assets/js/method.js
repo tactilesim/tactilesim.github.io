@@ -1,3 +1,4 @@
+const whenNear = (el, fn) => { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: "600px 0px" }); io.observe(el); };
 const svg = document.querySelector(".method-figure svg");
 const N = 16;
 const V = "?v=1";
@@ -40,4 +41,4 @@ async function main() {
   }, { threshold: 0.25 }).observe(svg);
 }
 
-if (svg) main().catch((err) => console.error("method animation:", err));
+if (svg) whenNear(svg, () => main().catch((err) => console.error("method animation:", err)));

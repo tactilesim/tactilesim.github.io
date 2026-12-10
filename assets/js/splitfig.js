@@ -1,3 +1,4 @@
+const whenNear = (el, fn) => { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: "600px 0px" }); io.observe(el); };
 const fig = document.getElementById("split-fig");
 const BASE = "assets/img/overview/anim/";
 const V = "?v=1";
@@ -80,4 +81,4 @@ function main() {
   }, { threshold: 0.2 }).observe(fig);
 }
 
-if (fig) main();
+if (fig) whenNear(fig, main);
